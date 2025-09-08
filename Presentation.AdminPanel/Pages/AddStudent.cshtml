@@ -1,0 +1,39 @@
+﻿@page
+@model AddStudentModel
+@{
+    ViewData["Title"] = "Dodaj studenta";
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="container mt-4" style="max-width: 500px;">
+        <h2>Dodaj nowego studenta</h2>
+        <form method="post" class="card p-3 shadow-sm">
+            <div class="mb-3">
+                <label asp-for="Student.FirstName" class="form-label">Imię</label>
+                <input asp-for="Student.FirstName" class="form-control" />
+                <span asp-validation-for="Student.FirstName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Student.LastName" class="form-label">Nazwisko</label>
+                <input asp-for="Student.LastName" class="form-control" />
+                <span asp-validation-for="Student.LastName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Student.BirthDate" class="form-label">Data urodzenia</label>
+                <input asp-for="Student.BirthDate" type="date" class="form-control" />
+                <span asp-validation-for="Student.BirthDate" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-success">Zapisz studenta</button>
+            <a asp-page="/StudentsPanel" class="btn btn-link">Powrót</a>
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger mt-3">@Model.ErrorMessage</div>
+            }
+        </form>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning mt-4 container">Nie masz uprawnień do dodawania studentów.</div>
+}

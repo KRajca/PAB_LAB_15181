@@ -1,0 +1,16 @@
+﻿@page
+@model UserPanelModel
+@{
+    ViewData["Title"] = "Panel użytkownika";
+}
+
+<div class="container mt-4">
+    <div class="card p-3">
+        <h3>Panel użytkownika</h3>
+        <p>Witaj, <strong>@User.Identity?.Name</strong>!</p>
+        <div>
+            <a class="btn btn-outline-secondary btn-sm" asp-page="/Logout">Wyloguj</a>
+            <a class="btn btn-primary btn-sm ms-2" asp-page="/Students">Zobacz listę studentów</a>
+        </div>
+    </div>
+</div>

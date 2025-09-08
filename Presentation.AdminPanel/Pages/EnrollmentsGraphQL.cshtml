@@ -1,0 +1,36 @@
+﻿@page
+@model EnrollmentsGraphQLModel
+@{
+    ViewData["Title"] = "Zapisy (GraphQL)";
+}
+
+<div class="container mt-4">
+    <h2>Zapisy (GraphQL)</h2>
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger">@Model.ErrorMessage</div>
+    }
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Student</th>
+                    <th>Kurs</th>
+                    <th>Data zapisu</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model.Enrollments)
+                {
+                    <tr>
+                        <td>@e.StudentName</td>
+                        <td>@e.CourseTitle</td>
+                        <td>
+                            <span class="badge bg-secondary">@e.EnrolledAt.ToString("yyyy-MM-dd")</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

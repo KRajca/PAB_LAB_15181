@@ -1,0 +1,203 @@
+﻿### Logowanie jako superadmin (zwraca token)
+POST http://localhost:5001/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "superadmin",
+  "password": "Sadmin!2025"
+}
+
+@token = {{login.response.body.token}}
+
+### Logowanie jako instruktor
+POST http://localhost:5001/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "instructor",
+  "password": "TeachMe#1"
+}
+
+@instructorToken = {{login.response.body.token}}
+
+### Logowanie jako student
+POST http://localhost:5001/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "student01",
+  "password": "Stud!2025"
+}
+
+@studentToken = {{login.response.body.token}}
+
+### Próbuj dodać studenta bez autoryzacji (powinno zwrócić 401)
+POST http://localhost:5001/api/student
+Content-Type: application/json
+
+{
+  "firstName": "Anon",
+  "lastName": "Ymous",
+  "birthDate": "2000-01-01"
+}
+
+### Próbuj dodać studenta jako instruktor (powinno zwrócić 403)
+POST http://localhost:5001/api/student
+Authorization: Bearer {{instructorToken}}
+Content-Type: application/json
+
+{
+  "firstName": "Instruktor",
+  "lastName": "Test",
+  "birthDate": "2000-01-01"
+}
+
+### Próbuj dodać studenta jako student (powinno zwrócić 403)
+POST http://localhost:5001/api/student
+Authorization: Bearer {{studentToken}}
+Content-Type: application/json
+
+{
+  "firstName": "Student",
+  "lastName": "Test",
+  "birthDate": "2000-01-01"
+}
+
+### Dodaj studenta jako admin
+POST http://localhost:5001/api/student
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Jakub",
+  "lastName": "Kebab",
+  "birthDate": "2000-01-01"
+}
+
+@studentId = {{response.body.id}}
+
+### Dodaj kurs jako admin
+POST http://localhost:5001/api/course
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "GraphQL",
+  "description": "Wprowadzenie do GraphQL"
+}
+
+@courseId = {{response.body.id}}
+
+### Próbuj dodać kurs bez tytułu (powinno zwrócić 400)
+POST http://localhost:5001/api/course
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "description": "Brak tytułu"
+}
+
+### Próbuj dodać studenta bez nazwiska (powinno zwrócić 400)
+POST http://localhost:5001/api/student
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "BrakNazwiska",
+  "birthDate": "2000-01-01"
+}
+
+### Pobierz pojedynczego studenta
+GET http://localhost:5001/api/student/{{studentId}}
+Authorization: Bearer {{token}}
+
+### Pobierz pojedynczy kurs
+GET http://localhost:5001/api/course/{{courseId}}
+Authorization: Bearer {{token}}
+
+### Zaktualizuj studenta
+PUT http://localhost:5001/api/student/{{studentId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id": "{{studentId}}",
+  "firstName": "Jakub",
+  "lastName": "Kebabowski",
+  "birthDate": "2000-01-01"
+}
+
+### Zaktualizuj kurs
+PUT http://localhost:5001/api/course/{{courseId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id": "{{courseId}}",
+  "title": "GraphQL Advanced",
+  "description": "Zaawansowane GraphQL"
+}
+
+### Pobierz listę studentów
+GET http://localhost:5001/api/student
+Authorization: Bearer {{token}}
+
+### Pobierz listę kursów
+GET http://localhost:5001/api/course
+Authorization: Bearer {{token}}
+
+### Zapisz studenta na kurs
+POST http://localhost:5001/api/enrollment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentId": "{{studentId}}",
+  "courseId": "{{courseId}}",
+  "enrolledAt": "{{$datetime iso8601}}"
+}
+
+@enrollmentId = {{response.body.id}}
+
+### Spróbuj zapisać tego samego studenta na ten sam kurs (powinno zwrócić błąd)
+POST http://localhost:5001/api/enrollment
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "studentId": "{{studentId}}",
+  "courseId": "{{courseId}}",
+  "enrolledAt": "{{$datetime iso8601}}"
+}
+
+### Pobierz zapis na kurs
+GET http://localhost:5001/api/enrollment/{{enrollmentId}}
+Authorization: Bearer {{token}}
+
+### Próbuj pobrać zapis o nieprawidłowym ID (powinno zwrócić 404)
+GET http://localhost:5001/api/enrollment/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+
+### Usuń zapis na kurs
+DELETE http://localhost:5001/api/enrollment/{{enrollmentId}}
+Authorization: Bearer {{token}}
+
+### Usuń studenta
+DELETE http://localhost:5001/api/student/{{studentId}}
+Authorization: Bearer {{token}}
+
+### Usuń kurs
+DELETE http://localhost:5001/api/course/{{courseId}}
+Authorization: Bearer {{token}}
+
+### Spróbuj usunąć nieistniejącego studenta
+DELETE http://localhost:5001/api/student/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+
+### Spróbuj usunąć nieistniejący kurs
+DELETE http://localhost:5001/api/course/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+
+### Spróbuj usunąć nieistniejący zapis
+DELETE http://localhost:5001/api/enrollment/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}

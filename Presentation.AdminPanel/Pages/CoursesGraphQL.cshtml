@@ -1,0 +1,36 @@
+﻿@page
+@model CoursesGraphQLModel
+@{
+    ViewData["Title"] = "Kursy (GraphQL)";
+}
+
+<div class="container mt-4">
+    <h2>Kursy (GraphQL)</h2>
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger">@Model.ErrorMessage</div>
+    }
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Tytuł</th>
+                    <th>Opis</th>
+                    <th>Liczba zapisów</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.Courses)
+                {
+                    <tr>
+                        <td>@c.Title</td>
+                        <td>@c.Description</td>
+                        <td>
+                            <span class="badge bg-info">@c.EnrollmentCount</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

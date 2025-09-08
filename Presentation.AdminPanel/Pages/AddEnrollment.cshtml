@@ -1,0 +1,38 @@
+@page
+@model AddEnrollmentModel
+@{
+    ViewData["Title"] = "Zapisz studenta na kurs";
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="container mt-4" style="max-width: 500px;">
+        <h2>Zapisz studenta na kurs</h2>
+        <form method="post" class="card p-3 shadow-sm">
+            <div class="mb-3">
+                <label asp-for="Enrollment.StudentId" class="form-label">Student</label>
+                <select asp-for="Enrollment.StudentId" class="form-select" asp-items="@(new SelectList(Model.Students, "Id", "FullName"))">
+                    <option value="">-- wybierz studenta --</option>
+                </select>
+                <span asp-validation-for="Enrollment.StudentId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Enrollment.CourseId" class="form-label">Kurs</label>
+                <select asp-for="Enrollment.CourseId" class="form-select" asp-items="@(new SelectList(Model.Courses, "Id", "Title"))">
+                    <option value="">-- wybierz kurs --</option>
+                </select>
+                <span asp-validation-for="Enrollment.CourseId" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-success">Zapisz</button>
+            <a asp-page="/Enrollments" class="btn btn-link">Powrót</a>
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger mt-3">@Model.ErrorMessage</div>
+            }
+        </form>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning mt-4 container">Nie masz uprawnieñ do zapisywania studentów na kursy.</div>
+}

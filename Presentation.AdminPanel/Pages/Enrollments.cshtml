@@ -1,0 +1,52 @@
+﻿@page
+@model EnrollmentsModel
+@{
+    ViewData["Title"] = "Lista zapisów";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Lista zapisów</h2>
+        <a class="btn btn-success" asp-page="/EnrollStudent">
+            <i class="bi bi-person-plus"></i> Zapisz studenta na kurs
+        </a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger">@Model.ErrorMessage</div>
+    }
+
+    @if (Model.Enrollments.Count == 0)
+    {
+        <div class="alert alert-info">Brak zapisów do wyświetlenia.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Student</th>
+                        <th>Kurs</th>
+                        <th>Data zapisu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var enrollment in Model.Enrollments)
+                    {
+                        <tr>
+                            <td>
+                                <span class="fw-semibold">@enrollment.StudentName</span>
+                            </td>
+                            <td>@enrollment.CourseTitle</td>
+                            <td>
+                                <span class="badge bg-secondary">@enrollment.EnrolledAt.ToString("yyyy-MM-dd")</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
